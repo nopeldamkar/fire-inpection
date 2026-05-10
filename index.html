@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Pro Fire Inspection System</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Library untuk Export Excel -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
     
@@ -37,7 +35,6 @@
       transform: scale(0.99);
     }
 
-    /* Custom Scrollbar */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -91,17 +88,17 @@
           <div class="space-y-4">
             <div>
               <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Gedung / Proyek</label>
-              <input type="text" name="building_name" id="building_name" required placeholder="Masukkan nama lokasi" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-slate-900 outline-none transition-all">
+              <input type="text" name="building_name" required placeholder="Masukkan nama lokasi" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-slate-900 outline-none transition-all">
             </div>
             
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Tanggal</label>
-                <input type="date" name="inspect_date" id="inspect_date" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
+                <input type="date" name="inspect_date" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
               </div>
               <div>
                 <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Pemeriksa</label>
-                <input type="text" name="inspector_name" id="inspector_name" required placeholder="Nama lengkap pemeriksa" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
+                <input type="text" name="inspector_name" required placeholder="Nama lengkap pemeriksa" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
               </div>
             </div>
           </div>
@@ -152,7 +149,7 @@
       <!-- Submit Footer -->
       <div class="fixed bottom-0 left-0 right-0 p-6 bg-white/90 backdrop-blur-lg border-t border-slate-100 max-w-2xl mx-auto z-50">
         <button type="submit" id="btnSubmit" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black text-sm uppercase tracking-widest shadow-2xl hover:bg-black transition-all active:scale-95 disabled:opacity-50">
-          Unduh Laporan (Excel)
+          Finalisasi & Simpan Laporan
         </button>
       </div>
     </form>
@@ -224,52 +221,22 @@
           <div class="bg-red-50 p-3 rounded-2xl grid grid-cols-2 gap-3 mb-2 border border-red-100">
             <div class="space-y-1">
               <span class="text-[9px] font-black text-red-400 uppercase tracking-tighter">Jenis Media</span>
-              <select data-field="Media" class="w-full p-2 bg-white border border-red-200 rounded-lg text-xs font-bold outline-none text-red-900">
-                <option>Dry Powder</option>
-                <option>CO2</option>
-                <option>Foam (AFFF)</option>
-                <option>Liquid Gas / Clean Agent</option>
+              <select class="w-full p-2 bg-white border border-red-200 rounded-lg text-xs font-bold outline-none text-red-900">
+                <option>Dry Powder</option><option>CO2</option><option>Foam (AFFF)</option><option>Liquid Gas</option>
               </select>
             </div>
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-red-400 uppercase tracking-tighter">Kapasitas (Kg)</span>
-              <select data-field="Kapasitas" class="w-full p-2 bg-white border border-red-200 rounded-lg text-xs font-bold outline-none text-red-900">
-                <option>1.0 Kg</option>
-                <option>2.0 Kg</option>
-                <option>3.0 Kg</option>
-                <option>4.5 Kg</option>
-                <option>6.0 Kg</option>
-                <option>9.0 Kg</option>
-                <option>25 Kg (Trolley)</option>
-                <option>50 Kg (Trolley)</option>
+              <span class="text-[9px] font-black text-red-400 uppercase tracking-tighter">Kapasitas</span>
+              <select class="w-full p-2 bg-white border border-red-200 rounded-lg text-xs font-bold outline-none text-red-900">
+                <option>1.0 Kg</option><option>2.0 Kg</option><option>3.0 Kg</option><option>4.5 Kg</option><option>6.0 Kg</option><option>9.0 Kg</option><option>25 Kg</option><option>50 Kg</option>
               </select>
             </div>
           </div>
           <div class="apar-grid">
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Tekanan (Manometer)</span>
-              <select data-field="Tekanan" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Normal (Green)</option><option>Low (Under)</option><option>Over (Red)</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Segel & Pin</span>
-              <select data-field="Segel" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Utuh (Locked)</option><option>Rusak/Lepas</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Selang & Nozzle</span>
-              <select data-field="Nozzle" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Baik (Flexible)</option><option>Retak/Pecah</option><option>Tersumbat</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Fisik Tabung</span>
-              <select data-field="Fisik" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Mulus</option><option>Korosi/Karat</option><option>Penyok</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Masa Berlaku Media</span>
-              <input data-field="Exp" type="month" class="w-full p-2 bg-slate-50 border rounded-lg text-[10px] font-bold outline-none">
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kondisi Media</span>
-              <select data-field="Kondisi" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Baik/Cair</option><option>Menggumpal</option><option>Kosong</option></select>
-            </div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Manometer</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Normal</option><option>Low</option><option>Over</option></select></div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Segel</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Utuh</option><option>Rusak</option></select></div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Selang</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Baik</option><option>Rusak</option></select></div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Tabung</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Mulus</option><option>Karat</option></select></div>
           </div>
         `;
       } else if (type === 'hydrant') {
@@ -277,96 +244,36 @@
           <div class="bg-blue-50 p-3 rounded-2xl grid grid-cols-2 gap-3 mb-2 border border-blue-100">
             <div class="space-y-1">
               <span class="text-[9px] font-black text-blue-400 uppercase tracking-tighter">Jenis Hydrant</span>
-              <select data-field="Jenis" class="w-full p-2 bg-white border border-blue-200 rounded-lg text-xs font-bold outline-none text-blue-900">
-                <option>Indoor Box</option>
-                <option>Outdoor Pillar</option>
-                <option>Siamese Connection</option>
+              <select class="w-full p-2 bg-white border border-blue-200 rounded-lg text-xs font-bold outline-none text-blue-900">
+                <option>Indoor Box</option><option>Outdoor Pillar</option><option>Siamese</option>
               </select>
             </div>
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-blue-400 uppercase tracking-tighter">Status Tekanan</span>
-              <select data-field="Tekanan" class="w-full p-2 bg-white border border-blue-200 rounded-lg text-xs font-bold outline-none text-blue-900">
-                <option>Siaga (Standby)</option>
-                <option>Digunakan</option>
-                <option>Bocor/Rembes</option>
-                <option>Kosong</option>
+              <span class="text-[9px] font-black text-blue-400 uppercase tracking-tighter">Status</span>
+              <select class="w-full p-2 bg-white border border-blue-200 rounded-lg text-xs font-bold outline-none text-blue-900">
+                <option>Siaga</option><option>Bocor</option><option>Kosong</option>
               </select>
             </div>
           </div>
           <div class="hydrant-grid">
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kondisi Box</span>
-              <select data-field="Kond_Box" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Bersih & Terkunci</option><option>Kotor/Berdebu</option><option>Rusak/Keropos</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Main Valve</span>
-              <select data-field="Main_Valve" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Normal/Lancar</option><option>Macet/Keras</option><option>Patah/Hilang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Hose (Selang)</span>
-              <select data-field="Hose" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Ada (Terlipat Rapi)</option><option>Ada (Berantakan)</option><option>Tidak Ada</option><option>Rusak/Bocor</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Nozzle</span>
-              <select data-field="Nozzle" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Tersedia (Baik)</option><option>Tersedia (Macat)</option><option>Hilang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kaca & Kunci Box</span>
-              <select data-field="Kaca_Kunci" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Utuh</option><option>Pecah</option><option>Kunci Hilang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Instruksi Penggunaan</span>
-              <select data-field="Instruksi" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Terbaca Jelas</option><option>Pudar/Rusak</option><option>Tidak Ada</option></select>
-            </div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Kondisi Box</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Baik</option><option>Rusak</option></select></div>
+            <div class="space-y-1"><span class="text-[9px] font-black text-slate-400 uppercase">Selang</span><select class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Tersedia</option><option>Tidak Ada</option></select></div>
           </div>
         `;
       } else if (type === 'alarm') {
         specificHTML = `
           <div class="bg-yellow-50 p-3 rounded-2xl grid grid-cols-2 gap-3 mb-2 border border-yellow-100">
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-yellow-600 uppercase tracking-tighter">Jenis Perangkat</span>
-              <select data-field="Jenis" class="w-full p-2 bg-white border border-yellow-200 rounded-lg text-xs font-bold outline-none text-yellow-900">
-                <option>MCFA Panel</option>
-                <option>Smoke Detector</option>
-                <option>Heat Detector</option>
-                <option>Manual Call Point</option>
-                <option>Alarm Bell/Sirine</option>
+              <span class="text-[9px] font-black text-yellow-600 uppercase tracking-tighter">Perangkat</span>
+              <select class="w-full p-2 bg-white border border-yellow-200 rounded-lg text-xs font-bold outline-none text-yellow-900">
+                <option>Panel MCFA</option><option>Detector</option><option>Bell</option>
               </select>
             </div>
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-yellow-600 uppercase tracking-tighter">Indikasi Panel</span>
-              <select data-field="Indikasi" class="w-full p-2 bg-white border border-yellow-200 rounded-lg text-xs font-bold outline-none text-yellow-900">
-                <option>Normal (Green)</option>
-                <option>Fire (Red)</option>
-                <option>Fault/Trouble</option>
-                <option>Disable/Isolate</option>
+              <span class="text-[9px] font-black text-yellow-600 uppercase tracking-tighter">Indikasi</span>
+              <select class="w-full p-2 bg-white border border-yellow-200 rounded-lg text-xs font-bold outline-none text-yellow-900">
+                <option>Normal</option><option>Trouble</option>
               </select>
-            </div>
-          </div>
-          <div class="alarm-grid">
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Suplai Daya</span>
-              <select data-field="Power" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>PLN OK</option><option>Genset Only</option><option>Daya Mati</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Baterai Cadangan</span>
-              <select data-field="Battery" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Penuh (12V/24V)</option><option>Low Battery</option><option>Rusak/Kosong</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Uji Suara/Bell</span>
-              <select data-field="Sound" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Nyaring/Clear</option><option>Lemah/Sember</option><option>Tidak Bunyi</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kondisi Detektor</span>
-              <select data-field="Detector" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Bersih (Sensitif)</option><option>Kotor (Debu)</option><option>Cover Terpasang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Manual Call Point</span>
-              <select data-field="MCP" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Kaca Utuh</option><option>Pecah/Aktif</option><option>Kunci Hilang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Wiring/Kabel</span>
-              <select data-field="Wiring" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Rapi & Tertutup</option><option>Terkelupas</option><option>Short Circuit</option></select>
             </div>
           </div>
         `;
@@ -374,47 +281,14 @@
         specificHTML = `
           <div class="bg-green-50 p-3 rounded-2xl grid grid-cols-2 gap-3 mb-2 border border-green-100">
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-green-600 uppercase tracking-tighter">Lokasi / Zone</span>
-              <input data-field="Zone" type="text" placeholder="Zone (misal: Zone 1)" class="w-full p-2 bg-white border border-green-200 rounded-lg text-xs font-bold outline-none text-green-900">
+              <span class="text-[9px] font-black text-green-600 uppercase tracking-tighter">Zone</span>
+              <input type="text" placeholder="Zone ID" class="w-full p-2 bg-white border border-green-200 rounded-lg text-xs font-bold outline-none">
             </div>
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-green-600 uppercase tracking-tighter">Status Zone Valve</span>
-              <select data-field="Valve" class="w-full p-2 bg-white border border-green-200 rounded-lg text-xs font-bold outline-none text-green-900">
-                <option>Terbuka (Open)</option>
-                <option>Tertutup (Closed)</option>
-                <option>Tergembok (Locked)</option>
+              <span class="text-[9px] font-black text-green-600 uppercase tracking-tighter">Tekanan</span>
+              <select class="w-full p-2 bg-white border border-green-200 rounded-lg text-xs font-bold outline-none">
+                <option>Normal</option><option>Low</option>
               </select>
-            </div>
-          </div>
-          <div class="sprinkler-grid">
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kondisi Glass Bulb</span>
-              <select data-field="Bulb" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Utuh (Merah)</option><option>Pecah/Aktif</option><option>Pudar Cairan</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kepala Sprinkler</span>
-              <select data-field="Head" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Bersih</option><option>Berdebu/Kotor</option><option>Berkarat</option><option>Dicat (Bahaya)</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Tekanan Zone</span>
-              <select data-field="Pressure" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none">
-                <option>Standby (1.4 - 5.5 Bar / 20-80 PSI)</option>
-                <option>Minimum (0.5 Bar / 7 PSI)</option>
-                <option>Low (< 0.5 Bar)</option>
-                <option>Over (> 8 Bar)</option>
-              </select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kebocoran Pipa</span>
-              <select data-field="Leak" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Tidak Ada</option><option>Rembes Halus</option><option>Bocor Deras</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Hambatan (Obstruct)</span>
-              <select data-field="Obstacle" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Bebas</option><option>Terhalang Plafon</option><option>Terhalang Rak</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Support/Hanger</span>
-              <select data-field="Hanger" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Kokoh</option><option>Kendur</option><option>Patah/Lepas</option></select>
             </div>
           </div>
         `;
@@ -422,48 +296,16 @@
         specificHTML = `
           <div class="bg-purple-50 p-3 rounded-2xl grid grid-cols-2 gap-3 mb-2 border border-purple-100">
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-purple-600 uppercase tracking-tighter">Jenis Proteksi</span>
-              <select data-field="Jenis" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-xs font-bold outline-none text-purple-900">
-                <option>Fire Door (Pintu Darurat)</option>
-                <option>Fire Stopping (Sealant)</option>
-                <option>Emergency Light</option>
-                <option>Exit Sign / Penunjuk</option>
-                <option>Tangga Darurat</option>
+              <span class="text-[9px] font-black text-purple-600 uppercase tracking-tighter">Jenis</span>
+              <select class="w-full p-2 bg-white border border-purple-200 rounded-lg text-xs font-bold outline-none">
+                <option>Fire Door</option><option>Exit Sign</option><option>Emergency Light</option>
               </select>
             </div>
             <div class="space-y-1">
-              <span class="text-[9px] font-black text-purple-600 uppercase tracking-tighter">Status Kelayakan</span>
-              <select data-field="Status" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-xs font-bold outline-none text-purple-900">
-                <option>Layak (Valid)</option>
-                <option>Perlu Perbaikan</option>
-                <option>Gagal (Critical)</option>
+              <span class="text-[9px] font-black text-purple-600 uppercase tracking-tighter">Kelayakan</span>
+              <select class="w-full p-2 bg-white border border-purple-200 rounded-lg text-xs font-bold outline-none">
+                <option>Layak</option><option>Rusak</option>
               </select>
-            </div>
-          </div>
-          <div class="pasif-grid">
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Pintu (Door Closer)</span>
-              <select data-field="Door_Closer" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Menutup Sempurna</option><option>Macet/Terganjal</option><option>Engsel Rusak</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Panic Bar (Handle)</span>
-              <select data-field="Panic_Bar" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Lancar (Push OK)</option><option>Keras/Macet</option><option>Patah/Lepas</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Lampu / Exit Sign</span>
-              <select data-field="Lamp" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Menyala Terang</option><option>Redup/Berkedip</option><option>Mati Total</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Kerapatan Sealant</span>
-              <select data-field="Sealant" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Rapat (Kedap)</option><option>Ada Celah (Gap)</option><option>Belum Terpasang</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Rambu / Marka</span>
-              <select data-field="Sign" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Jelas & Fosfor</option><option>Pudar/Kotor</option><option>Tidak Ada</option></select>
-            </div>
-            <div class="space-y-1">
-              <span class="text-[9px] font-black text-slate-400 uppercase">Hambatan Jalur</span>
-              <select data-field="Obstruct" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold outline-none"><option>Steril/Bersih</option><option>Ada Barang</option><option>Sempit</option></select>
             </div>
           </div>
         `;
@@ -480,7 +322,7 @@
             </div>
             <div>
               <span class="category-badge bg-${c.color}-100 text-${c.color}-700 uppercase">${c.label}</span>
-              <input data-field="ID_Alat" type="text" placeholder="ID ALAT (Misal: PS-01)" class="block mt-1 text-sm font-black text-slate-800 bg-transparent outline-none border-b border-transparent focus:border-slate-300 w-full">
+              <input type="text" placeholder="ID ALAT" class="block mt-1 text-sm font-black text-slate-800 bg-transparent outline-none border-b border-transparent focus:border-slate-300 w-full">
             </div>
           </div>
           <button type="button" onclick="this.closest('.card-item').remove(); updateStats();" class="text-slate-300 hover:text-red-500 transition">
@@ -489,22 +331,20 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-           <select data-field="Lantai" class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs font-bold outline-none">${floorOptions}</select>
-           <input data-field="Lokasi_Detail" type="text" placeholder="Detail Lokasi" class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none">
+           <select class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs font-bold outline-none">${floorOptions}</select>
+           <input type="text" placeholder="Detail Lokasi" class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none">
         </div>
 
         ${specificHTML}
 
-        <textarea data-field="Catatan" placeholder="Catatan temuan teknis..." class="w-full p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none min-h-[60px]"></textarea>
+        <textarea placeholder="Catatan temuan teknis..." class="w-full p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none min-h-[60px]"></textarea>
 
         <div class="grid grid-cols-2 gap-2">
            <label class="flex items-center justify-center gap-2 p-3 bg-slate-50 border border-slate-100 rounded-xl cursor-pointer hover:bg-slate-100 transition active:scale-95">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /></svg>
               <span class="text-[9px] font-black text-slate-500 uppercase">Kamera</span>
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleFile(this, 'prev_${id}')">
            </label>
            <label class="flex items-center justify-center gap-2 p-3 bg-slate-50 border border-slate-100 rounded-xl cursor-pointer hover:bg-slate-100 transition active:scale-95">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               <span class="text-[9px] font-black text-slate-500 uppercase">Galeri</span>
               <input type="file" accept="image/*" class="hidden" onchange="handleFile(this, 'prev_${id}')">
            </label>
@@ -514,113 +354,95 @@
 
       list.appendChild(card);
       updateStats();
-      
       const y = card.getBoundingClientRect().top + window.pageYOffset - 180;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
 
-    // Perbaikan fungsi unduh Excel menggunakan Blob untuk kompatibilitas penuh
-    function exportToExcel() {
-      const building = document.getElementById('building_name').value || 'Tanpa Nama Gedung';
-      const date = document.getElementById('inspect_date').value || new Date().toISOString().split('T')[0];
-      const inspector = document.getElementById('inspector_name').value || 'Pemeriksa';
-      
-      const items = document.querySelectorAll('.card-item');
-      if (items.length === 0) {
-        showToast("Tambahkan minimal 1 item temuan!");
-        return;
-      }
-
-      const dataRows = [];
-      
-      items.forEach((card, index) => {
-        const category = card.dataset.category.toUpperCase();
-        const row = {
-          "No": index + 1,
-          "Kategori": category,
-          "Nama Gedung": building,
-          "Tanggal Inspeksi": date,
-          "Nama Pemeriksa": inspector
-        };
-
-        // Ambil semua input/select dengan data-field
-        card.querySelectorAll('[data-field]').forEach(el => {
-          const fieldName = el.getAttribute('data-field');
-          row[fieldName] = el.value || "-";
-        });
-
-        dataRows.push(row);
-      });
-
-      // Buat workbook
-      const ws = XLSX.utils.json_to_sheet(dataRows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Laporan");
-
-      // Mengonversi workbook menjadi array biner
-      const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'binary' });
-
-      function s2ab(s) {
-        const buf = new ArrayBuffer(s.length);
-        const view = new Uint8Array(buf);
-        for (let i = 0; i < s.length; i++) view[i] = s.charCodeAt(i) & 0xFF;
-        return buf;
-      }
-
-      // Gunakan Blob dan Link tersembunyi untuk memaksa unduhan
-      const fileName = `Laporan_Inspeksi_${building.replace(/\s+/g, '_')}_${date}.xlsx`;
-      const blob = new Blob([s2ab(wbout)], { type: "application/octet-stream" });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      
-      setTimeout(() => {
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-      }, 0);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.innerText = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3000);
-    }
-
     // Initialize
     window.onload = () => {
-      document.getElementById('inspect_date').value = new Date().toISOString().split('T')[0];
+      document.getElementsByName('inspect_date')[0].value = new Date().toISOString().split('T')[0];
     };
 
     const form = document.getElementById('inspectionForm');
-    form.onsubmit = function(e) {
+    form.onsubmit = async function(e) {
       e.preventDefault();
-      
-      // Validasi dasar
-      if (!document.getElementById('building_name').value) {
-        showToast("Nama gedung wajib diisi!");
-        switchTab('general');
-        return;
-      }
-
       const btn = document.getElementById('btnSubmit');
+      const toast = document.getElementById('toast');
+      
+      // LINK GOOGLE APPS SCRIPT ANDA
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG82E4QgP8MtCYjeVcNymWwUGBW-D09PF3lgcj3GWWE77bJoYcXzP1Yx1iuzn8X9XebA/exec';
+      
       btn.disabled = true;
-      btn.innerText = "PROSES UNDUH...";
+      btn.innerText = "MENGIRIM LAPORAN...";
 
       try {
-        exportToExcel();
-        showToast("LAPORAN BERHASIL DIUNDUH! 📥");
-      } catch (err) {
-        console.error(err);
-        showToast("Error: Gagal memproses data.");
+        const gedung = document.getElementsByName('building_name')[0].value;
+        const tanggal = document.getElementsByName('inspect_date')[0].value;
+        const pemeriksa = document.getElementsByName('inspector_name')[0].value;
+
+        const itemsData = [];
+        document.querySelectorAll('.card-item').forEach(card => {
+           const category = card.dataset.category;
+           const idAlat = card.querySelector('input[placeholder="ID ALAT"]').value || "-";
+           const lantai = card.querySelectorAll('select')[0].value || "-";
+           const detailLokasi = card.querySelector('input[placeholder="Detail Lokasi"]').value || "-";
+           const catatan = card.querySelector('textarea').value || "-";
+
+           let detailText = [];
+           const specificSpans = card.querySelectorAll('span.text-\\[9px\\]');
+           specificSpans.forEach(span => {
+               const nextElement = span.nextElementSibling;
+               if(nextElement && (nextElement.tagName === 'SELECT' || (nextElement.tagName === 'INPUT' && nextElement.type !== 'file'))) {
+                   detailText.push(span.innerText + ": " + nextElement.value);
+               }
+           });
+
+           itemsData.push({
+               kategori: category.toUpperCase(),
+               id_alat: idAlat,
+               lantai: lantai,
+               detail_lokasi: detailLokasi,
+               spesifikasi: detailText.join(", "),
+               catatan: catatan
+           });
+        });
+
+        const payload = {
+            gedung: gedung,
+            tanggal: tanggal,
+            pemeriksa: pemeriksa,
+            items: itemsData
+        };
+
+        // Kirim ke Google Sheets
+        await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            mode: 'no-cors'
+        });
+
+        toast.innerText = "LAPORAN TERSIMPAN! ✅";
+        toast.classList.replace('bg-slate-900', 'bg-green-600');
+        toast.classList.remove('hidden');
+        
+        form.reset();
+        document.getElementById('items-list').innerHTML = `
+          <div id="empty-state" class="py-20 text-center space-y-4">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Belum ada item ditambahkan</p>
+          </div>
+        `;
+        updateStats();
+        switchTab('general');
+        window.scrollTo(0, 0);
+        
+      } catch (error) {
+        toast.innerText = "GAGAL MENGIRIM DATA! ❌";
+        toast.classList.replace('bg-slate-900', 'bg-red-600');
+        toast.classList.remove('hidden');
       } finally {
-        setTimeout(() => {
-          btn.disabled = false;
-          btn.innerText = "Unduh Laporan (Excel)";
-        }, 2000);
+        btn.disabled = false;
+        btn.innerText = "Finalisasi & Simpan Laporan";
+        setTimeout(() => toast.classList.add('hidden'), 4000);
       }
     };
   </script>
